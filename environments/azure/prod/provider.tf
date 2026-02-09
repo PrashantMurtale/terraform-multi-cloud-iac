@@ -1,0 +1,28 @@
+# Azure Development Environment - Provider Configuration
+
+terraform {
+  required_version = ">= 1.0.0"
+
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 3.0"
+    }
+  }
+
+  # Uncomment for remote state
+  # backend "azurerm" {
+  #   resource_group_name  = "terraform-state-rg"
+  #   storage_account_name = "yourterraformstate"
+  #   container_name       = "tfstate"
+  #   key                  = "azure/dev/terraform.tfstate"
+  # }
+}
+
+provider "azurerm" {
+  features {
+    resource_group {
+      prevent_deletion_if_contains_resources = false
+    }
+  }
+}
